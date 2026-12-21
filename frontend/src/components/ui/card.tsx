@@ -5,7 +5,6 @@ import { cn } from '@/lib/utils'
 function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      data-glass="panel"
       className={cn(
         'grain rounded-main border border-ink/70 bg-paper-2 text-ink shadow-card',
         className,

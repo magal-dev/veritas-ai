@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from 'react'
 
 import { BrandBar } from '@/components/BrandBar'
 import { DownloadStep } from '@/components/DownloadStep'
-import { GlassScene } from '@/components/GlassScene'
 import { HomeScreen } from '@/components/HomeScreen'
 import { ProcessingStep } from '@/components/ProcessingStep'
 import { ReviewStep } from '@/components/ReviewStep'
@@ -185,12 +184,15 @@ export default function App() {
 
   return (
     <div className="min-h-svh">
-      <GlassScene />
       {view === 'home' ? (
         <HomeScreen onStart={() => goTo('flow')} />
       ) : (
         <>
-          <header className="relative text-offwhite">
+          <header className="grain grain-dark relative overflow-hidden bg-burgundy text-offwhite">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-1/4 -top-1/2 h-[140%] w-3/4 animate-drift rounded-full bg-[radial-gradient(closest-side,rgba(236,231,211,0.10),transparent)]"
+            />
             <div className="relative mx-auto flex max-w-5xl flex-col gap-6 px-4 pb-8 pt-5 sm:px-8 sm:pb-9 sm:pt-6">
               <BrandBar onHome={canLeaveFlow ? () => goTo('home') : undefined} />
               <h1 className="font-display text-[34px] leading-[1.05] tracking-[-0.02em] sm:text-5xl" aria-label="Extração inteligente de dados processuais">
@@ -210,9 +212,7 @@ export default function App() {
           </header>
 
           <main className="mx-auto flex max-w-5xl flex-col gap-8 px-4 py-8 sm:gap-12 sm:px-8 sm:py-14">
-            <div data-glass="pill" className="rounded-full px-6 py-4">
-              <Stepper current={step} />
-            </div>
+            <Stepper current={step} />
 
             <div key={step} className="animate-rise">
               {step === 'upload' && (
@@ -247,7 +247,7 @@ export default function App() {
       )}
 
       <footer className={view === 'home' ? 'border-t border-rule pb-24' : 'border-t border-rule'}>
-        <div data-glass="panel" className="mx-auto flex max-w-5xl items-start gap-4 rounded-[28px] px-4 py-6 sm:px-8 sm:py-8">
+        <div className="mx-auto flex max-w-5xl items-start gap-4 px-4 py-6 sm:px-8 sm:py-8">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden />
           <p className="max-w-2xl text-[13px] leading-relaxed text-ink-muted">
             <span className="eyebrow mr-2 text-ink">Privacy by Design</span>
