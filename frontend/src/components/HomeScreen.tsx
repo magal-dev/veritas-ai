@@ -1,9 +1,7 @@
 import { ArrowDown, ArrowRight } from 'lucide-react'
-import { useEffect, useState } from 'react'
 
 import { AutosIndex } from '@/components/AutosIndex'
 import { BrandBar } from '@/components/BrandBar'
-import { LiquidGlass } from '@/components/LiquidGlass'
 import { Reveal } from '@/components/Reveal'
 import { Button } from '@/components/ui/button'
 import { useInView } from '@/lib/use-in-view'
@@ -153,15 +151,6 @@ function DiscardList() {
 }
 
 export function HomeScreen({ onStart }: HomeScreenProps) {
-  // A barra só aparece depois que o botão do topo sai da tela.
-  const [scrolled, setScrolled] = useState(false)
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 500)
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [])
-
   return (
     <>
       <header className="grain grain-dark relative bg-burgundy text-offwhite">
@@ -194,7 +183,7 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
                 </Button>
                 <a
                   href="#sessao"
-                  className="group/link inline-flex h-12 items-center justify-center gap-2 rounded-main px-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-offwhite/80 transition-colors hover:text-offwhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offwhite/60"
+                  className="group/link glass inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-offwhite/80 transition-colors hover:text-offwhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offwhite/60"
                 >
                   Como funciona
                   <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-y-0.5" aria-hidden />
@@ -213,7 +202,7 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
       </header>
 
       <main className="mx-auto flex max-w-6xl flex-col px-4 py-20 sm:px-8 sm:py-24">
-        <section id="sessao" aria-labelledby="sessao-titulo" className="scroll-mt-8">
+        <section id="sessao" aria-labelledby="sessao-titulo" className="scroll-mt-24">
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
             <div className="flex flex-col gap-14 lg:col-span-5">
               <Reveal>
@@ -320,15 +309,6 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
           </Reveal>
         </section>
       </main>
-
-      {scrolled && (
-        <LiquidGlass className="fixed bottom-5 left-1/2 z-50 flex h-16 w-[min(92vw,26rem)] -translate-x-1/2 animate-fade items-center justify-between pl-7 pr-2.5">
-          <span className="font-display text-xl text-ink">Veritas AI</span>
-          <Button type="button" className="rounded-full!" onClick={onStart}>
-            Enviar arquivos
-          </Button>
-        </LiquidGlass>
-      )}
     </>
   )
 }

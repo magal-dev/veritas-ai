@@ -1,3 +1,6 @@
+import { createPortal } from 'react-dom'
+
+import { LiquidGlass } from '@/components/LiquidGlass'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Badge } from '@/components/ui/badge'
 
@@ -16,8 +19,9 @@ export function BrandBar({ onHome }: BrandBarProps) {
     </>
   )
 
-  return (
-    <div className="flex items-center justify-between gap-4">
+  // Fora do <header>, para o vidro ficar fixo por cima de toda a página.
+  const bar = createPortal(
+    <LiquidGlass className="fixed left-1/2 top-2.5 z-50 flex h-14 w-[calc(100%-1rem)] max-w-6xl -translate-x-1/2 items-center justify-between gap-4 bg-burgundy/65 pl-4 pr-2.5 text-offwhite sm:top-3.5 sm:pl-6">
       {onHome ? (
         <button
           type="button"
@@ -36,6 +40,10 @@ export function BrandBar({ onHome }: BrandBarProps) {
         </Badge>
         <ThemeToggle />
       </div>
-    </div>
+    </LiquidGlass>,
+    document.body,
   )
+
+  // O espaçador preserva o layout original do cabeçalho.
+  return <div className="h-9">{bar}</div>
 }

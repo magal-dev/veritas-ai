@@ -246,7 +246,7 @@ export default function App() {
         </>
       )}
 
-      <footer className={view === 'home' ? 'border-t border-rule pb-24' : 'border-t border-rule'}>
+      <footer className="border-t border-rule">
         <div className="mx-auto flex max-w-5xl items-start gap-4 px-4 py-6 sm:px-8 sm:py-8">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} aria-hidden />
           <p className="max-w-2xl text-[13px] leading-relaxed text-ink-muted">

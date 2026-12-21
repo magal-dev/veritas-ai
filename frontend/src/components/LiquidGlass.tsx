@@ -1,9 +1,15 @@
-import { useEffect, useId, useRef, useState, type HTMLAttributes } from 'react'
+import { Fragment, useEffect, useId, useRef, useState, type HTMLAttributes } from 'react'
 
 import { cn } from '@/lib/utils'
 
 /* Só o Chromium aplica filtro SVG em backdrop-filter; os demais ficam com o desfoque. */
 const CAN_REFRACT = typeof window !== 'undefined' && 'chrome' in window
+
+const CHANNELS = [
+  { name: 'r', strength: 1.5, matrix: '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0' },
+  { name: 'g', strength: 1.25, matrix: '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0' },
+  { name: 'b', strength: 1, matrix: '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0' },
+]
 
 type Size = { width: number; height: number }
 
@@ -45,7 +51,7 @@ export function LiquidGlass({ className, children, style, ...props }: HTMLAttrib
     if (!element || !CAN_REFRACT) return
     const observer = new ResizeObserver(() => {
       const size = { width: element.offsetWidth, height: element.offsetHeight }
-      if (size.width && size.height) setLens({ ...size, map: lensMap(size, size.height * 0.45) })
+      if (size.width && size.height) setLens({ ...size, map: lensMap(size, size.height * 0.55) })
     })
     observer.observe(element)
     return () => observer.disconnect()
@@ -57,7 +63,7 @@ export function LiquidGlass({ className, children, style, ...props }: HTMLAttrib
     <div
       ref={ref}
       className={cn(
-        'rounded-full bg-raised/40 shadow-[inset_1px_1px_1px_rgba(255,255,255,0.6),inset_-1px_-1px_1px_rgba(255,255,255,0.25),0_10px_30px_rgba(0,0,0,0.2)]',
+        'glass rounded-full',
         className,
       )}
       style={{ backdropFilter: filter, WebkitBackdropFilter: filter, ...style }}
@@ -75,7 +81,15 @@ export function LiquidGlass({ className, children, style, ...props }: HTMLAttrib
             colorInterpolationFilters="sRGB"
           >
             <feImage href={lens.map} width={lens.width} height={lens.height} result="map" />
-            <feDisplacementMap in="SourceGraphic" in2="map" scale={lens.height * 0.9} xChannelSelector="R" yChannelSelector="G" />
+            {/* Cada cor desvia um pouco diferente: é a franja colorida na borda. */}
+            {CHANNELS.map(({ name, strength, matrix }) => (
+              <Fragment key={name}>
+                <feDisplacementMap in="SourceGraphic" in2="map" scale={lens.height * strength} xChannelSelector="R" yChannelSelector="G" />
+                <feColorMatrix values={matrix} result={name} />
+              </Fragment>
+            ))}
+            <feBlend in="r" in2="g" mode="screen" />
+            <feBlend in2="b" mode="screen" />
           </filter>
         </svg>
       )}
