@@ -310,3 +310,10 @@ button.glass:hover {
 button.glass:active {
   scale: 0.96;
 }
+
+/* Com a refração em WebGL desenhada, o desfoque do CSS sai da frente. */
+.glass:has(> canvas[data-on]) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: transparent;
+}
