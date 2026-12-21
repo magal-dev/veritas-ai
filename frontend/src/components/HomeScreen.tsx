@@ -72,7 +72,8 @@ function StepLabel({ n, children }: { n: string; children: string }) {
 function ReviewSample() {
   return (
     <figure
-      className="overflow-hidden rounded-main border border-rule bg-raised shadow-[0_30px_50px_-34px_rgba(27,27,27,0.45)]"
+      data-glass="panel"
+      className="overflow-hidden rounded-[28px] border border-rule bg-raised p-2"
       aria-label="Exemplo fictício da tabela de revisão: uma linha com saída ausente, uma com confiança baixa e uma em que duas folhas discordam"
     >
       <div className="flex items-center justify-between border-b border-rule px-4 py-2.5 text-ink-muted">
@@ -153,10 +154,7 @@ function DiscardList() {
 export function HomeScreen({ onStart }: HomeScreenProps) {
   return (
     <>
-      <header className="grain grain-dark relative bg-burgundy text-offwhite">
-        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -right-1/4 -top-1/2 h-[140%] w-3/4 animate-drift rounded-full bg-[radial-gradient(closest-side,rgba(236,231,211,0.08),transparent)]" />
-        </div>
+      <header className="relative text-offwhite">
         <div className="relative mx-auto flex max-w-6xl flex-col gap-10 px-4 pb-12 pt-5 sm:px-8 sm:pt-6 lg:gap-14 lg:pb-0">
           <BrandBar />
 
@@ -165,13 +163,13 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
           </h1>
 
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-            <div className="flex animate-rise flex-col gap-7 [animation-delay:450ms] lg:col-span-5 lg:pb-16">
+            <div data-glass="panel" className="flex animate-rise flex-col gap-7 self-start rounded-[28px] p-7 [animation-delay:450ms] lg:col-span-5">
               <p className="text-[16px] leading-relaxed text-offwhite/80 sm:text-[17px]">
                 Envie as fotos ou o PDF das folhas de cartão de ponto e holerite, ou o processo
                 inteiro. O Veritas AI transcreve horários e verbas e mostra o resultado numa
                 tabela para você conferir antes de baixar.
               </p>
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-3 whitespace-nowrap sm:flex-row sm:flex-wrap sm:items-center">
                 <Button
                   type="button"
                   size="lg"
@@ -193,7 +191,7 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
 
             {/* No desktop o índice desce além do cabeçalho e invade a primeira etapa. */}
             <div className="relative z-10 animate-rise [animation-delay:600ms] lg:col-span-6 lg:col-start-7 lg:-mb-52">
-              <div className="mx-auto w-full max-w-sm rounded-main sm:max-w-md lg:max-w-none lg:bg-burgundy-deep lg:p-8 lg:shadow-[0_40px_60px_-30px_rgba(27,27,27,0.55)]">
+              <div data-glass="panel" className="mx-auto w-full max-w-sm rounded-[28px] p-5 sm:max-w-md lg:max-w-none lg:p-8">
                 <AutosIndex />
               </div>
             </div>
@@ -211,15 +209,18 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
                 </h2>
               </Reveal>
               <Reveal delay={100} className="flex flex-col gap-3">
+                <div data-glass="panel" className="flex flex-col gap-3 rounded-[28px] p-6">
                 <StepLabel n="01">Envio</StepLabel>
                 <p className="text-[15px] leading-relaxed text-ink-muted">
                   <span className="text-ink">Um arquivo só, o processo inteiro.</span> Até 80 MB,
                   nativo ou escaneado. Não é preciso separar as folhas antes.
                 </p>
+                </div>
               </Reveal>
             </div>
 
             <Reveal className="flex flex-col gap-3 lg:col-span-5 lg:col-start-8 lg:mt-64">
+<div data-glass="panel" className="flex flex-col gap-3 rounded-[28px] p-6">
               <StepLabel n="02">Triagem</StepLabel>
               <p className="text-[15px] leading-relaxed text-ink-muted">
                 <span className="text-ink">Todas as folhas são lidas no servidor, sem IA.</span>{' '}
@@ -227,11 +228,13 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
                 Só elas, no máximo 25, vão ao Gemini, que lê a imagem da folha e transcreve. O
                 resto do processo não sai do servidor.
               </p>
+</div>
             </Reveal>
           </div>
 
           <div className="mt-24 grid items-start gap-10 sm:mt-32 lg:grid-cols-12 lg:gap-8">
             <Reveal className="flex flex-col gap-3 lg:col-span-4 lg:pt-16">
+<div data-glass="panel" className="flex flex-col gap-3 rounded-[28px] p-6">
               <StepLabel n="03">Conferência</StepLabel>
               <p className="text-[15px] leading-relaxed text-ink-muted">
                 <span className="text-ink">Você confere antes de baixar.</span> Cada linha traz a
@@ -239,6 +242,7 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
                 Quando duas folhas discordam, você escolhe qual vale; enquanto houver conflito
                 aberto, o download fica bloqueado.
               </p>
+</div>
             </Reveal>
             <Reveal delay={150} className="lg:col-span-7 lg:col-start-6 lg:-mr-10">
               <ReviewSample />
@@ -247,20 +251,23 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
 
           <div className="mt-24 grid gap-8 sm:mt-32 lg:grid-cols-12 lg:gap-8">
             <Reveal className="flex flex-col gap-3 lg:col-span-3 lg:col-start-2">
+<div data-glass="panel" className="flex flex-col gap-3 rounded-[28px] p-6">
               <StepLabel n="04">Download</StepLabel>
               <p className="text-[15px] leading-relaxed text-ink-muted">
                 <span className="text-ink">Você baixa os CSVs do PJe-Calc.</span> Depois disso, o que veio do
                 processo deixa o servidor.
               </p>
+</div>
             </Reveal>
             <Reveal delay={100} className="lg:col-span-7 lg:col-start-6">
-              <DiscardList />
+              <div data-glass="panel" className="rounded-[28px] p-6"><DiscardList /></div>
             </Reveal>
           </div>
         </section>
 
         <section aria-labelledby="registro" className="mt-28 sm:mt-40">
-          <Reveal className="grid gap-10 border-t border-ink/70 pt-10 lg:grid-cols-12 lg:gap-8">
+          <Reveal>
+          <div data-glass="panel" className="grid gap-10 rounded-[28px] p-7 sm:p-10 lg:grid-cols-12 lg:gap-8">
             <h2 id="registro" className="font-display text-[30px] leading-[1.08] tracking-[-0.01em] sm:text-[38px] lg:col-span-4">
               O que fica registrado
             </h2>
@@ -286,11 +293,13 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
                 </ul>
               </div>
             </div>
+          </div>
           </Reveal>
         </section>
 
         <section aria-labelledby="comecar" className="mt-28 sm:mt-36">
-          <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <Reveal>
+          <div data-glass="panel" className="grid gap-10 rounded-[28px] p-7 sm:p-10 lg:grid-cols-12 lg:items-end lg:gap-8">
             <div className="flex flex-col items-start gap-6 lg:col-span-6">
               <h2 id="comecar" className="font-display text-[34px] leading-[1.05] tracking-[-0.01em] sm:text-5xl">
                 Começar pelas folhas
@@ -306,9 +315,17 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
               (jornada do cartão de ponto e histórico salarial). Revise antes e depois de
               importar.
             </aside>
+          </div>
           </Reveal>
         </section>
       </main>
+
+      <div data-glass="pill" className="fixed bottom-5 left-1/2 z-50 flex h-16 w-[min(92vw,26rem)] -translate-x-1/2 items-center justify-between rounded-full pl-7 pr-2.5">
+        <span className="font-display text-xl text-ink">Veritas AI</span>
+        <Button type="button" className="rounded-full!" onClick={onStart}>
+          Enviar arquivos
+        </Button>
+      </div>
     </>
   )
 }

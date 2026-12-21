@@ -31,7 +31,7 @@ O modelo padrão `gemini-3.5-flash-lite` foi escolhido com `scripts/evaluate_mod
 
 ### Interface
 
-Fluxo em 4 etapas (upload, processamento, revisão e download), todo em português, com design system próprio (Instrument Serif + Hanken Grotesk). A interface é responsiva para celular e tem alternância entre tema claro e escuro: segue a preferência do sistema na primeira visita e guarda a escolha no navegador. Os pares de cor de texto foram revisados para contraste mínimo de 4,5:1 (WCAG AA).
+Fluxo em 4 etapas (upload, processamento, revisão e download), todo em português, com design system próprio (Instrument Serif + Hanken Grotesk). A interface é responsiva para celular e usa um tema escuro único, com uma cena WebGL2 ao fundo que dá aos blocos o efeito de vidro líquido (sem WebGL2, os blocos mantêm o preenchimento opaco).
 
 ### Limitações atuais
 

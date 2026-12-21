@@ -1,4 +1,3 @@
-import { ThemeToggle } from '@/components/ThemeToggle'
 import { Badge } from '@/components/ui/badge'
 
 type BrandBarProps = {
@@ -17,7 +16,7 @@ export function BrandBar({ onHome }: BrandBarProps) {
   )
 
   return (
-    <div className="flex items-center justify-between gap-4">
+    <div data-glass="pill" className="flex items-center justify-between gap-4 rounded-full py-2 pl-5 pr-4">
       {onHome ? (
         <button
           type="button"
@@ -34,7 +33,6 @@ export function BrandBar({ onHome }: BrandBarProps) {
         <Badge className="animate-fade border-offwhite/30 text-offwhite/80 [animation-delay:400ms]">
           Fundação 0.1
         </Badge>
-        <ThemeToggle />
       </div>
     </div>
   )

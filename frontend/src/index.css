@@ -276,3 +276,21 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Com a cena WebGL ativa, o vidro é o fundo: os blocos perdem o preenchimento próprio. */
+html.glass-on body {
+  background: transparent;
+}
+html.glass-on {
+  background: #3a0f14;
+  --color-ink-muted: #e3dccb;
+  --color-rule: rgba(236, 231, 211, 0.28);
+}
+html.glass-on [data-glass] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+html.glass-on [data-glass] label {
+  background-color: rgba(10, 4, 6, 0.28);
+}
