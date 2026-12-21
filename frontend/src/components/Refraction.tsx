@@ -20,14 +20,21 @@ void main() {
   float d = sdf(p);
   vec2 e = vec2(1.0, 0.0);
   vec2 n = normalize(vec2(sdf(p + e.xy) - sdf(p - e.xy), sdf(p + e.yx) - sdf(p - e.yx)) + 1e-5);
-  float edge = 1.0 - clamp(-d / (26.0 * scale), 0.0, 1.0);
+  float edge = 1.0 - clamp(-d / (14.0 * scale), 0.0, 1.0);
   float bend = edge * edge;
-  vec2 at = res * 0.5 + (p - res * 0.5) / vec2(1.0, 1.08) - n * bend * 26.0 * scale;
-  vec2 split = n * bend * 3.0 * scale;
-  vec3 c = vec3(texture2D(page, (at - split) / res).r,
-                texture2D(page, at / res).g,
-                texture2D(page, (at + split) / res).b);
-  c = mix(c, vec3(0.373, 0.11, 0.11), 0.55 * (1.0 - 0.65 * bend)); // burgundy, para o texto da barra
+  vec2 at = p - n * bend * 11.0 * scale;
+  vec2 split = n * bend * 1.2 * scale;
+  // Miolo desfocado para o texto da barra ficar legível; a borda continua nítida.
+  float blur = 7.0 * scale * (1.0 - edge);
+  vec3 c = vec3(0.0);
+  for (int i = 0; i < 16; i++) {
+    float a = float(i) * 2.39996;
+    vec2 o = at + vec2(cos(a), sin(a)) * sqrt((float(i) + 0.5) / 16.0) * blur;
+    c += vec3(texture2D(page, (o - split) / res).r,
+              texture2D(page, o / res).g,
+              texture2D(page, (o + split) / res).b);
+  }
+  c = mix(c / 16.0, vec3(0.373, 0.11, 0.11), mix(0.8, 0.4, edge)); // burgundy, para o texto da barra
   float light = abs(dot(n, normalize(vec2(-0.5, -0.85))));
   c += smoothstep(-2.5 * scale, -0.3, d) * (0.1 + 0.65 * light * light * light);
   c += pow(edge, 5.0) * light * light * 0.14;
