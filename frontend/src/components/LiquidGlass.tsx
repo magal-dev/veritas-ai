@@ -3,12 +3,12 @@ import { Fragment, useEffect, useId, useRef, useState, type HTMLAttributes } fro
 import { cn } from '@/lib/utils'
 
 /* Só o Chromium aplica filtro SVG em backdrop-filter; os demais ficam com o desfoque. */
-const CAN_REFRACT = typeof window !== 'undefined' && 'chrome' in window
+const CAN_REFRACT = typeof navigator !== 'undefined' && /Chrome\//.test(navigator.userAgent)
 
 const CHANNELS = [
-  { name: 'r', strength: 1.5, matrix: '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0' },
-  { name: 'g', strength: 1.25, matrix: '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0' },
-  { name: 'b', strength: 1, matrix: '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0' },
+  { name: 'r', strength: 0.5, matrix: '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0' },
+  { name: 'g', strength: 0.45, matrix: '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0' },
+  { name: 'b', strength: 0.4, matrix: '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0' },
 ]
 
 type Size = { width: number; height: number }
@@ -51,13 +51,13 @@ export function LiquidGlass({ className, children, style, ...props }: HTMLAttrib
     if (!element || !CAN_REFRACT) return
     const observer = new ResizeObserver(() => {
       const size = { width: element.offsetWidth, height: element.offsetHeight }
-      if (size.width && size.height) setLens({ ...size, map: lensMap(size, size.height * 0.55) })
+      if (size.width && size.height) setLens({ ...size, map: lensMap(size, size.height * 0.5) })
     })
     observer.observe(element)
     return () => observer.disconnect()
   }, [])
 
-  const filter = `${lens ? `url(#${id}) ` : ''}blur(${lens ? 1.5 : 10}px) saturate(1.7)`
+  const filter = `${lens ? `url(#${id}) ` : ''}blur(${lens ? 0.4 : 10}px) saturate(${lens ? 1.15 : 1.7})`
 
   return (
     <div

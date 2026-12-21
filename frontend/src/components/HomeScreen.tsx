@@ -158,7 +158,7 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
           <div className="absolute -right-1/4 -top-1/2 h-[140%] w-3/4 animate-drift rounded-full bg-[radial-gradient(closest-side,rgba(236,231,211,0.08),transparent)]" />
         </div>
         <div className="relative mx-auto flex max-w-6xl flex-col gap-10 px-4 pb-12 pt-5 sm:px-8 sm:pt-6 lg:gap-14 lg:pb-0">
-          <BrandBar />
+          <BrandBar nav />
 
           <h1 className="max-w-4xl animate-rise font-display text-[40px] leading-[1.04] tracking-[-0.02em] [animation-delay:250ms] sm:text-[60px] lg:text-[76px]">
             Do cartão de ponto e do holerite para os arquivos do PJe-Calc.
@@ -259,9 +259,9 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
           </div>
         </section>
 
-        <section aria-labelledby="registro" className="mt-28 sm:mt-40">
+        <section id="registro" aria-labelledby="registro-titulo" className="scroll-mt-24 mt-28 sm:mt-40">
           <Reveal className="grid gap-10 border-t border-ink/70 pt-10 lg:grid-cols-12 lg:gap-8">
-            <h2 id="registro" className="font-display text-[30px] leading-[1.08] tracking-[-0.01em] sm:text-[38px] lg:col-span-4">
+            <h2 id="registro-titulo" className="font-display text-[30px] leading-[1.08] tracking-[-0.01em] sm:text-[38px] lg:col-span-4">
               O que fica registrado
             </h2>
             <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
@@ -289,10 +289,10 @@ export function HomeScreen({ onStart }: HomeScreenProps) {
           </Reveal>
         </section>
 
-        <section aria-labelledby="comecar" className="mt-28 sm:mt-36">
+        <section id="comecar" aria-labelledby="comecar-titulo" className="scroll-mt-24 mt-28 sm:mt-36">
           <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
             <div className="flex flex-col items-start gap-6 lg:col-span-6">
-              <h2 id="comecar" className="font-display text-[34px] leading-[1.05] tracking-[-0.01em] sm:text-5xl">
+              <h2 id="comecar-titulo" className="font-display text-[34px] leading-[1.05] tracking-[-0.01em] sm:text-5xl">
                 Começar pelas folhas
               </h2>
               <Button type="button" size="lg" className="group/btn w-full sm:w-auto" onClick={onStart}>

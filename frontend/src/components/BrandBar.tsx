@@ -1,15 +1,18 @@
 import { createPortal } from 'react-dom'
 
 import { LiquidGlass } from '@/components/LiquidGlass'
+import { LiquidTabs } from '@/components/LiquidTabs'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { Badge } from '@/components/ui/badge'
 
 type BrandBarProps = {
   /** Quando presente, a marca vira um botão de volta à apresentação. */
   onHome?: () => void
+  /** Mostra o menu das seções da apresentação. */
+  nav?: boolean
 }
 
-export function BrandBar({ onHome }: BrandBarProps) {
+export function BrandBar({ onHome, nav }: BrandBarProps) {
   const brand = (
     <>
       <img src="/logo-light.png" alt="" className="h-9 w-9 animate-pop object-contain" />
@@ -21,7 +24,7 @@ export function BrandBar({ onHome }: BrandBarProps) {
 
   // Fora do <header>, para o vidro ficar fixo por cima de toda a página.
   const bar = createPortal(
-    <LiquidGlass className="fixed left-1/2 top-2.5 z-50 flex h-14 w-[calc(100%-1rem)] max-w-6xl -translate-x-1/2 items-center justify-between gap-4 bg-burgundy/65 pl-4 pr-2.5 text-offwhite sm:top-3.5 sm:pl-6">
+    <LiquidGlass className="fixed left-1/2 top-2.5 z-50 flex h-14 w-[calc(100%-1rem)] max-w-6xl -translate-x-1/2 items-center justify-between gap-4 bg-burgundy/45 pl-4 pr-2.5 text-offwhite sm:top-3.5 sm:pl-6">
       {onHome ? (
         <button
           type="button"
@@ -34,6 +37,7 @@ export function BrandBar({ onHome }: BrandBarProps) {
       ) : (
         <div className="flex items-center gap-3">{brand}</div>
       )}
+      {nav && <LiquidTabs />}
       <div className="flex items-center gap-3">
         <Badge className="animate-fade border-offwhite/30 text-offwhite/80 [animation-delay:400ms]">
           Fundação 0.1
