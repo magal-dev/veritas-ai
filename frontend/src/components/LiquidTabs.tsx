@@ -49,6 +49,7 @@ export function LiquidTabs() {
 
   return (
     <nav
+      data-adapt
       ref={ref}
       aria-label="Seções"
       className="relative hidden h-10 touch-none select-none lg:flex"

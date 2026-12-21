@@ -25,16 +25,20 @@ void main() {
   vec2 at = p - n * bend * 11.0 * scale;
   vec2 split = n * bend * 1.2 * scale;
   // Miolo desfocado para o texto da barra ficar legível; a borda continua nítida.
-  float blur = 7.0 * scale * (1.0 - edge);
+  float blur = 9.0 * scale * (1.0 - edge);
   vec3 c = vec3(0.0);
-  for (int i = 0; i < 16; i++) {
+  for (int i = 0; i < 48; i++) {
     float a = float(i) * 2.39996;
-    vec2 o = at + vec2(cos(a), sin(a)) * sqrt((float(i) + 0.5) / 16.0) * blur;
+    vec2 o = at + vec2(cos(a), sin(a)) * sqrt((float(i) + 0.5) / 48.0) * blur;
     c += vec3(texture2D(page, (o - split) / res).r,
               texture2D(page, o / res).g,
               texture2D(page, (o + split) / res).b);
   }
-  c = mix(c / 16.0, vec3(0.373, 0.11, 0.11), mix(0.8, 0.4, edge)); // burgundy, para o texto da barra
+  c /= 48.0;
+  // Quase transparente: só puxa de leve para vinho ou creme, conforme o que há atrás.
+  float luma = dot(c, vec3(0.299, 0.587, 0.114));
+  vec3 tint = mix(vec3(0.373, 0.11, 0.11), vec3(0.925, 0.906, 0.827), smoothstep(0.4, 0.6, luma));
+  c = mix(c, tint, 0.35 * (1.0 - edge));
   float light = abs(dot(n, normalize(vec2(-0.5, -0.85))));
   c += smoothstep(-2.5 * scale, -0.3, d) * (0.1 + 0.65 * light * light * light);
   c += pow(edge, 5.0) * light * light * 0.14;
@@ -98,6 +102,27 @@ function paintPage(c: CanvasRenderingContext2D, area: DOMRect, skip: Element) {
   c.globalAlpha = 1
 }
 
+/** Marca cada peça da barra como sobre fundo claro ou escuro, para ela trocar de cor. */
+function adaptTones(c: CanvasRenderingContext2D, area: DOMRect, host: Element, scale: number) {
+  for (const element of host.querySelectorAll<HTMLElement>('[data-adapt]')) {
+    const box = element.getBoundingClientRect()
+    if (!box.width) continue
+    const { data } = c.getImageData(
+      Math.round((box.left - area.left) * scale),
+      Math.round((box.top - area.top) * scale),
+      Math.max(1, Math.round(box.width * scale)),
+      Math.max(1, Math.round(box.height * scale)),
+    )
+    let sum = 0
+    let count = 0
+    for (let i = 0; i < data.length; i += 4 * 7) {
+      sum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]
+      count++
+    }
+    element.dataset.tone = sum / count > 135 ? 'light' : 'dark'
+  }
+}
+
 export function Refraction() {
   const ref = useRef<HTMLCanvasElement>(null)
 
@@ -106,7 +131,7 @@ export function Refraction() {
     const host = canvas?.parentElement
     const gl = canvas?.getContext('webgl')
     const page = document.createElement('canvas')
-    const context = page.getContext('2d')
+    const context = page.getContext('2d', { willReadFrequently: true })
     if (!canvas || !host || !gl || !context) return
 
     const program = gl.createProgram()
@@ -145,6 +170,7 @@ export function Refraction() {
       }
       context.setTransform(scale, 0, 0, scale, 0, 0)
       paintPage(context, area, host)
+      adaptTones(context, area, host, scale)
       gl.viewport(0, 0, width, height)
       gl.uniform2f(gl.getUniformLocation(program, 'res'), width, height)
       gl.uniform1f(gl.getUniformLocation(program, 'scale'), scale)

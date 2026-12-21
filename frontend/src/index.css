@@ -317,3 +317,14 @@ button.glass:active {
   backdrop-filter: none !important;
   background: transparent;
 }
+
+/* Letreiro da barra: vinho sobre fundo claro, creme sobre fundo escuro. */
+[data-adapt] {
+  transition: color 0.25s ease;
+}
+[data-tone="light"] {
+  color: var(--color-burgundy);
+}
+[data-tone="dark"] {
+  color: var(--color-offwhite);
+}

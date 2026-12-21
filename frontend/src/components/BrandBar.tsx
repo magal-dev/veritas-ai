@@ -16,7 +16,12 @@ type BrandBarProps = {
 export function BrandBar({ onHome, nav }: BrandBarProps) {
   const brand = (
     <>
-      <img src="/logo-light.png" alt="" className="h-9 w-9 animate-pop object-contain" />
+      {/* Máscara em vez de <img>: o logo assume a cor do texto. */}
+      <span
+        aria-hidden
+        className="h-9 w-9 animate-pop bg-current"
+        style={{ mask: 'url("/logo-light.png") center / contain no-repeat' }}
+      />
       <span className="font-display text-2xl tracking-[0.04em] animate-fade [animation-delay:200ms]">
         Veritas AI
       </span>
@@ -29,19 +34,20 @@ export function BrandBar({ onHome, nav }: BrandBarProps) {
       <Refraction />
       {onHome ? (
         <button
+          data-adapt
           type="button"
           onClick={onHome}
           title="Voltar à apresentação"
-          className="flex cursor-pointer items-center gap-3 rounded-main text-offwhite transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offwhite/70"
+          className="flex cursor-pointer items-center gap-3 rounded-main transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offwhite/70"
         >
           {brand}
         </button>
       ) : (
-        <div className="flex items-center gap-3">{brand}</div>
+        <div data-adapt className="flex items-center gap-3">{brand}</div>
       )}
       {nav && <LiquidTabs />}
-      <div className="flex items-center gap-3">
-        <Badge className="animate-fade border-offwhite/30 text-offwhite/80 [animation-delay:400ms]">
+      <div data-adapt className="flex items-center gap-3">
+        <Badge className="animate-fade border-current/30 text-current [animation-delay:400ms]">
           Fundação 0.1
         </Badge>
         <ThemeToggle />
